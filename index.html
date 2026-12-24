@@ -560,12 +560,13 @@
             <div class="container">
                 <p class="news-terminal-label">&gt; БАЗА ЗНАНИЙ / ОБНОВЛЕНИЯ</p>
                 <h2>Новости и полезные материалы<span class="news-cursor">_</span></h2>
-                <p class="news-intro">Практика вайбкодинга, разработка сайтов и сервисов, ИИ-инструменты и цифровые решения для бизнеса.</p>
-                <div class="news-grid" id="news-preview-list">
-                    <article class="news-card"><span class="news-index">[ МАТЕРИАЛ 01 ]</span><h3>Вайбкодинг: как превратить идею в работающий сайт</h3><p>Разбираем путь от задачи и структуры до первого опубликованного результата.</p><a href="news/" class="case-link">ОТКРЫТЬ МАТЕРИАЛ →</a></article>
-                    <article class="news-card"><span class="news-index">[ МАТЕРИАЛ 02 ]</span><h3>Как использовать ИИ в разработке без лишних затрат</h3><p>Практический подход к выбору инструментов, проверке результата и контролю расходов.</p><a href="news/" class="case-link">ОТКРЫТЬ МАТЕРИАЛ →</a></article>
-                    <article class="news-card"><span class="news-index">[ МАТЕРИАЛ 03 ]</span><h3>Сайт для бизнеса: что действительно важно на старте</h3><p>Структура, понятное предложение, скорость загрузки и путь посетителя к заявке.</p><a href="news/" class="case-link">ОТКРЫТЬ МАТЕРИАЛ →</a></article>
+                <p class="news-intro">Новые возможности ИИ и вебкодинга — простым языком и на практике. Узнавайте о новых инструментах, воплощайте идеи и создавайте цифровые решения даже без технических знаний. Есть вопрос? Спрашивайте!</p>
+                <div class="news-grid" id="news-preview-list" aria-live="polite">
+                    <article class="news-card"><h3>Новые материалы готовятся</h3><p>Здесь будут появляться актуальные новости, идеи, обзоры ИИ-инструментов и практические решения. Опубликованные статьи останутся доступны в архиве.</p><a href="news/" class="case-link">ОТКРЫТЬ ВСЕ МАТЕРИАЛЫ →</a></article>
                 </div>
+                <script>
+                (async()=>{const root=document.getElementById('news-preview-list');try{const r=await fetch('news/feed.json',{cache:'no-store'});if(!r.ok)throw new Error('feed');const items=await r.json();if(!Array.isArray(items)||!items.length)return;const sorted=items.filter(x=>x&&x.title&&x.url).sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)).slice(0,3);if(!sorted.length)return;root.innerHTML='';for(const item of sorted){const card=document.createElement('article');card.className='news-card';const h=document.createElement('h3');h.textContent=item.title;card.appendChild(h);if(item.date){const time=document.createElement('time');time.dateTime=item.date;time.textContent=new Date(item.date).toLocaleDateString('ru-RU');card.appendChild(time)}if(item.excerpt){const p=document.createElement('p');p.textContent=item.excerpt;card.appendChild(p)}const a=document.createElement('a');a.className='case-link';a.href='news/'+item.url.replace(/^\\//,'');a.textContent='ОТКРЫТЬ МАТЕРИАЛ →';card.appendChild(a);root.appendChild(card)}}catch(e){console.warn('Не удалось загрузить новости',e)}})();
+                </script>
                 <div class="news-more"><a href="news/" class="submit-btn">&gt; ВСЕ НОВОСТИ И МАТЕРИАЛЫ [ENTER]</a></div>
             </div>
         </section>
