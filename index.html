@@ -585,7 +585,8 @@
                             <label for="vibe-contact-message">Ваш вопрос</label>
                             <textarea id="vibe-contact-message" name="message" rows="3" placeholder="Кратко опишите вашу идею или задачу..." required></textarea>
                             <button class="news-telegram-submit" type="submit">ОТПРАВИТЬ В TELEGRAM <span aria-hidden="true">→</span></button>
-                            <p class="news-form-note">Без обязательной подписки. После нажатия выберите бота AI MEDIA PRO в Telegram.</p>
+                            <p class="news-form-note">Заявка будет отправлена в Telegram автоматически. Ответ появится после подтверждения отправки.</p>
+                            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="vibe-form-honeypot">
                             <p class="news-form-status" id="vibe-form-status" role="status" aria-live="polite"></p>
                         </form>
                     </div>
@@ -594,7 +595,7 @@
             </div>
             <script>
             (async()=>{const root=document.getElementById('news-preview-list');try{const r=await fetch('news/feed.json',{cache:'no-store'});if(!r.ok)throw new Error('feed');const items=await r.json();if(!Array.isArray(items)||!items.length)return;const sorted=items.filter(x=>x&&x.title&&x.url).sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)).slice(0,1);if(!sorted.length)return;root.innerHTML='';for(const item of sorted){const card=document.createElement('article');card.className='news-card';const h=document.createElement('h3');h.textContent=item.title;card.appendChild(h);if(item.date){const time=document.createElement('time');time.dateTime=item.date;time.textContent=new Date(item.date).toLocaleDateString('ru-RU');card.appendChild(time)}if(item.excerpt){const p=document.createElement('p');p.textContent=item.excerpt;card.appendChild(p)}const a=document.createElement('a');a.className='case-link';a.href='news/'+item.url;a.textContent='ЧИТАТЬ МАТЕРИАЛ →';card.appendChild(a);root.appendChild(card)}}catch(e){console.warn('Не удалось загрузить новости',e)}})();
-            document.getElementById('vibe-telegram-form')?.addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;const data=new FormData(form);const message=['Обращение с сайта Vibe Coding','Имя: '+data.get('name'),'Тема: '+data.get('topic'),'Сообщение: '+data.get('message')].join('\n');const shareUrl='https://t.me/share/url?url=&text='+encodeURIComponent(message);window.open(shareUrl,'_blank','noopener,noreferrer');const status=document.getElementById('vibe-form-status');if(status)status.textContent='Откроется Telegram. Выберите бота AI MEDIA PRO и отправьте подготовленное сообщение.';});
+            document.getElementById('vibe-telegram-form')?.addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget;const button=form.querySelector('button[type="submit"]');const status=document.getElementById('vibe-form-status');const data=new FormData(form);const payload={name:String(data.get('name')||'').trim(),topic:String(data.get('topic')||'').trim(),message:String(data.get('message')||'').trim(),website:String(data.get('website')||'').trim()};if(button){button.disabled=true;button.textContent='ОТПРАВЛЯЕМ...';}if(status)status.textContent='Отправляем заявку...';try{const response=await fetch('https://vibe-coding-dqh1.onrender.com/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let result={};try{result=await response.json()}catch(e){}if(!response.ok||!result.ok)throw new Error(result.detail||'Не удалось отправить заявку. Попробуйте ещё раз.');form.reset();if(status)status.textContent='Заявка успешно отправлена. Спасибо!';}catch(error){if(status)status.textContent=error.message||'Ошибка соединения. Попробуйте ещё раз позже.';}finally{if(button){button.disabled=false;button.innerHTML='ОТПРАВИТЬ В TELEGRAM <span aria-hidden="true">→</span>';}}});
             </script>
         </section>
         <style>
@@ -630,6 +631,8 @@
             .news-telegram-submit:hover{opacity:.9;transform:translateY(-1px)}
             .news-form-note,.news-form-status{font: .7rem/1.45 'Inter',sans-serif;color:var(--text-muted);margin:2px 0 0}
             .news-form-status{color:var(--accent-color)}
+            .vibe-form-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+            .news-telegram-submit:disabled{opacity:.65;cursor:wait}
             .news-more{max-width:420px;margin:26px auto 0}
             @media(max-width:900px){.news-layout{grid-template-columns:1fr 1fr}.news-intro-panel{grid-column:1/-1}.news-preview h2{font-size:1.5rem}}
             @media(max-width:620px){.news-layout{grid-template-columns:1fr}.news-intro-panel{grid-column:auto}.news-contact-card{padding:18px}.news-card{min-height:0}.news-more{max-width:100%}}
