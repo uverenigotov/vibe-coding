@@ -585,7 +585,7 @@
                             <label for="vibe-contact-message">Ваш вопрос</label>
                             <textarea id="vibe-contact-message" name="message" rows="3" placeholder="Кратко опишите вашу идею или задачу..." required></textarea>
                             <button class="news-telegram-submit" type="submit">ОТПРАВИТЬ В TELEGRAM <span aria-hidden="true">→</span></button>
-                            <p class="news-form-note">Без обязательной подписки. Для отправки подключим Telegram-бота.</p>
+                            <p class="news-form-note">Без обязательной подписки. После нажатия выберите бота AI MEDIA PRO в Telegram.</p>
                             <p class="news-form-status" id="vibe-form-status" role="status" aria-live="polite"></p>
                         </form>
                     </div>
@@ -594,7 +594,7 @@
             </div>
             <script>
             (async()=>{const root=document.getElementById('news-preview-list');try{const r=await fetch('news/feed.json',{cache:'no-store'});if(!r.ok)throw new Error('feed');const items=await r.json();if(!Array.isArray(items)||!items.length)return;const sorted=items.filter(x=>x&&x.title&&x.url).sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)).slice(0,1);if(!sorted.length)return;root.innerHTML='';for(const item of sorted){const card=document.createElement('article');card.className='news-card';const h=document.createElement('h3');h.textContent=item.title;card.appendChild(h);if(item.date){const time=document.createElement('time');time.dateTime=item.date;time.textContent=new Date(item.date).toLocaleDateString('ru-RU');card.appendChild(time)}if(item.excerpt){const p=document.createElement('p');p.textContent=item.excerpt;card.appendChild(p)}const a=document.createElement('a');a.className='case-link';a.href='news/'+item.url;a.textContent='ЧИТАТЬ МАТЕРИАЛ →';card.appendChild(a);root.appendChild(card)}}catch(e){console.warn('Не удалось загрузить новости',e)}})();
-            document.getElementById('vibe-telegram-form')?.addEventListener('submit',event=>{event.preventDefault();const status=document.getElementById('vibe-form-status');if(status)status.textContent='Форма оформлена. Для приёма сообщений осталось подключить Telegram-бота.';});
+            document.getElementById('vibe-telegram-form')?.addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;const data=new FormData(form);const message=['Обращение с сайта Vibe Coding','Имя: '+data.get('name'),'Тема: '+data.get('topic'),'Сообщение: '+data.get('message')].join('\n');const shareUrl='https://t.me/share/url?url=&text='+encodeURIComponent(message);window.open(shareUrl,'_blank','noopener,noreferrer');const status=document.getElementById('vibe-form-status');if(status)status.textContent='Откроется Telegram. Выберите бота AI MEDIA PRO и отправьте подготовленное сообщение.';});
             </script>
         </section>
         <style>
