@@ -584,6 +584,13 @@
                             <input id="vibe-contact-topic" name="topic" type="text" placeholder="Например, создание сайта" required>
                             <label for="vibe-contact-message">Ваш вопрос</label>
                             <textarea id="vibe-contact-message" name="message" rows="3" placeholder="Кратко опишите вашу идею или задачу..." required></textarea>
+                            <div class="news-consent-block">
+                                <label class="news-consent-row" for="vibe-personal-data-consent">
+                                    <input id="vibe-personal-data-consent" name="personal_data_consent" type="checkbox" required>
+                                    <span>Я даю согласие на обработку персональных данных — <a href="personal-data-consent.html" target="_blank" rel="noopener">текст согласия</a>.</span>
+                                </label>
+                                <p class="news-consent-policy">Ознакомиться с <a href="privacy.html" target="_blank" rel="noopener">Политикой обработки персональных данных</a>.</p>
+                            </div>
                             <button class="news-telegram-submit" type="submit">ОТПРАВИТЬ В TELEGRAM <span aria-hidden="true">→</span></button>
                             <p class="news-form-note">Заявка будет отправлена в Telegram автоматически. Ответ появится после подтверждения отправки.</p>
                             <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="vibe-form-honeypot">
@@ -624,6 +631,11 @@
             .news-contact-description{font-family:'Inter',sans-serif;font-size:.83rem;color:var(--text-muted);margin-bottom:12px}
             .news-telegram-form{display:flex;flex-direction:column;gap:7px}
             .news-telegram-form label{font-size:.72rem;color:var(--text-muted)}
+            .news-consent-block{display:flex;flex-direction:column;gap:6px;margin:4px 0 2px;font-family:'Inter',sans-serif}
+            .news-telegram-form .news-consent-row{display:flex;align-items:flex-start;gap:8px;font-size:.72rem;line-height:1.45;color:var(--text-muted);cursor:pointer}
+            .news-telegram-form .news-consent-row input[type="checkbox"]{width:16px;height:16px;flex:0 0 16px;margin:1px 0 0;accent-color:var(--accent-color);cursor:pointer}
+            .news-consent-row a,.news-consent-policy a{color:var(--accent-color);text-decoration:underline;text-underline-offset:2px}
+            .news-consent-policy{font: .7rem/1.45 'Inter',sans-serif;color:var(--text-muted);margin:0 0 0 24px}
             .news-telegram-form input,.news-telegram-form textarea{width:100%;background:var(--card-bg);border:1px solid rgba(0,255,102,.25);border-radius:4px;padding:10px;color:var(--text-color);font: .82rem 'Inter',sans-serif;outline:none;resize:vertical}
             .news-telegram-form input:focus,.news-telegram-form textarea:focus{border-color:var(--accent-color);box-shadow:0 0 0 2px rgba(0,255,102,.1)}
             .news-telegram-form input::placeholder,.news-telegram-form textarea::placeholder{color:#8297aa}
