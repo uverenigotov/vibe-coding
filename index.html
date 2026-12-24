@@ -558,33 +558,81 @@
         
         <section id="news-preview" class="news-preview">
             <div class="container">
-                <p class="news-terminal-label">&gt; БАЗА ЗНАНИЙ / ОБНОВЛЕНИЯ</p>
-                <h2>Новости и полезные материалы<span class="news-cursor">_</span></h2>
-                <p class="news-intro">Новые возможности ИИ и вебкодинга — простым языком и на практике. Узнавайте о новых инструментах, воплощайте идеи и создавайте цифровые решения даже без технических знаний. Есть вопрос? Спрашивайте!</p>
-                <div class="news-grid" id="news-preview-list" aria-live="polite">
-                    <article class="news-card"><h3>Новые материалы готовятся</h3><p>Здесь будут появляться актуальные новости, идеи, обзоры ИИ-инструментов и практические решения. Опубликованные статьи останутся доступны в архиве.</p><a href="news/" class="case-link">ОТКРЫТЬ ВСЕ МАТЕРИАЛЫ →</a></article>
+                <div class="news-layout">
+                    <div class="news-intro-panel">
+                        <p class="news-terminal-label">&gt; БАЗА ЗНАНИЙ / ОБНОВЛЕНИЯ</p>
+                        <h2>Новости и полезные материалы<span class="news-cursor">_</span></h2>
+                        <p class="news-intro">Новые возможности ИИ и вебкодинга — простым языком и на практике. Узнавайте о новых инструментах, воплощайте идеи и создавайте цифровые решения даже без технических знаний. Есть вопрос? Спрашивайте!</p>
+                    </div>
+                    <div class="news-article-column">
+                        <p class="news-column-label">&gt; ПОСЛЕДНИЙ МАТЕРИАЛ</p>
+                        <div class="news-grid" id="news-preview-list" aria-live="polite">
+                            <article class="news-card"><h3>Новые материалы готовятся</h3><p>Здесь будут появляться актуальные новости, идеи, обзоры ИИ-инструментов и практические решения. Опубликованные статьи останутся доступны в архиве.</p><a href="news/" class="case-link">ОТКРЫТЬ ВСЕ МАТЕРИАЛЫ →</a></article>
+                        </div>
+                    </div>
+                    <div class="news-contact-card">
+                        <div class="news-contact-header">
+                            <span class="news-telegram-icon" aria-hidden="true">➤</span>
+                            <div><p class="news-column-label">TELEGRAM / ОБРАТНАЯ СВЯЗЬ</p><span class="news-contact-caption">ОБСУЖДЕНИЕ ПРОЕКТА</span></div>
+                        </div>
+                        <h3>Есть идея? Давайте обсудим</h3>
+                        <p class="news-contact-description">Расскажите, что хотите создать или автоматизировать. Можно задать вопрос о сайте, приложении или ИИ.</p>
+                        <form id="vibe-telegram-form" class="news-telegram-form">
+                            <label for="vibe-contact-name">Ваше имя</label>
+                            <input id="vibe-contact-name" name="name" type="text" placeholder="Как к вам обращаться?" autocomplete="name" required>
+                            <label for="vibe-contact-topic">Тема обращения</label>
+                            <input id="vibe-contact-topic" name="topic" type="text" placeholder="Например, создание сайта" required>
+                            <label for="vibe-contact-message">Ваш вопрос</label>
+                            <textarea id="vibe-contact-message" name="message" rows="3" placeholder="Кратко опишите вашу идею или задачу..." required></textarea>
+                            <button class="news-telegram-submit" type="submit">ОТПРАВИТЬ В TELEGRAM <span aria-hidden="true">→</span></button>
+                            <p class="news-form-note">Без обязательной подписки. Для отправки подключим Telegram-бота.</p>
+                            <p class="news-form-status" id="vibe-form-status" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
                 </div>
-                <script>
-                (async()=>{const root=document.getElementById('news-preview-list');try{const r=await fetch('news/feed.json',{cache:'no-store'});if(!r.ok)throw new Error('feed');const items=await r.json();if(!Array.isArray(items)||!items.length)return;const sorted=items.filter(x=>x&&x.title&&x.url).sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)).slice(0,3);if(!sorted.length)return;root.innerHTML='';for(const item of sorted){const card=document.createElement('article');card.className='news-card';const h=document.createElement('h3');h.textContent=item.title;card.appendChild(h);if(item.date){const time=document.createElement('time');time.dateTime=item.date;time.textContent=new Date(item.date).toLocaleDateString('ru-RU');card.appendChild(time)}if(item.excerpt){const p=document.createElement('p');p.textContent=item.excerpt;card.appendChild(p)}const a=document.createElement('a');a.className='case-link';a.href='news/'+item.url;a.textContent='ОТКРЫТЬ МАТЕРИАЛ →';card.appendChild(a);root.appendChild(card)}}catch(e){console.warn('Не удалось загрузить новости',e)}})();
-                </script>
                 <div class="news-more"><a href="news/" class="submit-btn">&gt; ВСЕ НОВОСТИ И МАТЕРИАЛЫ [ENTER]</a></div>
             </div>
+            <script>
+            (async()=>{const root=document.getElementById('news-preview-list');try{const r=await fetch('news/feed.json',{cache:'no-store'});if(!r.ok)throw new Error('feed');const items=await r.json();if(!Array.isArray(items)||!items.length)return;const sorted=items.filter(x=>x&&x.title&&x.url).sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)).slice(0,1);if(!sorted.length)return;root.innerHTML='';for(const item of sorted){const card=document.createElement('article');card.className='news-card';const h=document.createElement('h3');h.textContent=item.title;card.appendChild(h);if(item.date){const time=document.createElement('time');time.dateTime=item.date;time.textContent=new Date(item.date).toLocaleDateString('ru-RU');card.appendChild(time)}if(item.excerpt){const p=document.createElement('p');p.textContent=item.excerpt;card.appendChild(p)}const a=document.createElement('a');a.className='case-link';a.href='news/'+item.url;a.textContent='ЧИТАТЬ МАТЕРИАЛ →';card.appendChild(a);root.appendChild(card)}}catch(e){console.warn('Не удалось загрузить новости',e)}})();
+            document.getElementById('vibe-telegram-form')?.addEventListener('submit',event=>{event.preventDefault();const status=document.getElementById('vibe-form-status');if(status)status.textContent='Форма оформлена. Для приёма сообщений осталось подключить Telegram-бота.';});
+            </script>
         </section>
         <style>
             .news-preview{padding:42px 20px 58px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(4,20,32,.38)}
             .news-preview .container{max-width:950px;margin:0 auto;padding:0}
-            .news-terminal-label,.news-index{font-family:'Fira Code',monospace;color:var(--accent-color);font-size:.8rem;letter-spacing:.04em}
-            .news-preview h2{font-family:'Fira Code',monospace;color:var(--accent-color);font-size:1.6rem;margin:10px 0 14px}
+            .news-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr) minmax(0,1.12fr);gap:16px;align-items:stretch}
+            .news-intro-panel{padding:4px 8px 0 0}
+            .news-terminal-label,.news-column-label{font-family:'Fira Code',monospace;color:var(--accent-color);font-size:.72rem;letter-spacing:.04em;margin-bottom:12px}
+            .news-preview h2{font-family:'Fira Code',monospace;color:var(--accent-color);font-size:1.45rem;line-height:1.35;margin:10px 0 14px}
             .news-cursor{animation:blink 1.5s infinite}
-            .news-intro{max-width:760px;color:var(--text-muted);margin-bottom:24px}
-            .news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-            .news-card{background:var(--card-bg);border:1px solid rgba(0,255,102,.22);border-radius:6px;padding:22px;display:flex;flex-direction:column;min-height:235px;transition:border-color .2s,transform .2s}
+            .news-intro{color:var(--text-muted);font-size:.98rem;margin-bottom:0}
+            .news-article-column{min-width:0}
+            .news-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+            .news-card{background:var(--card-bg);border:1px solid rgba(0,255,102,.22);border-radius:6px;padding:18px;display:flex;flex-direction:column;min-height:100%;transition:border-color .2s,transform .2s}
             .news-card:hover{border-color:var(--accent-color);transform:translateY(-2px)}
-            .news-card h3{font-family:'Fira Code',monospace;font-size:1rem;margin:14px 0 10px}
-            .news-card p{font-size:.95rem;color:var(--text-muted);margin-bottom:18px}
+            .news-card h3{font-family:'Fira Code',monospace;font-size:.98rem;line-height:1.4;margin:8px 0 10px}
+            .news-card p{font-size:.9rem;color:var(--text-muted);margin-bottom:18px}
+            .news-card time{font-size:.78rem;color:var(--text-muted)}
             .news-card .case-link{margin-top:auto}
+            .news-contact-card{background:var(--input-bg);border:1px solid var(--accent-color);border-radius:6px;padding:18px;box-shadow:0 10px 26px rgba(0,0,0,.32);font-family:'Fira Code',monospace;min-width:0}
+            .news-contact-header{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.1)}
+            .news-telegram-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(0,255,102,.45);border-radius:50%;color:var(--accent-color);font-size:1.1rem}
+            .news-contact-header .news-column-label{margin:0}
+            .news-contact-caption{font-size:.65rem;color:var(--text-muted);letter-spacing:.05em}
+            .news-contact-card h3{font-family:'Fira Code',monospace;color:var(--accent-color);font-size:1rem;line-height:1.4;margin:0 0 8px}
+            .news-contact-description{font-family:'Inter',sans-serif;font-size:.83rem;color:var(--text-muted);margin-bottom:12px}
+            .news-telegram-form{display:flex;flex-direction:column;gap:7px}
+            .news-telegram-form label{font-size:.72rem;color:var(--text-muted)}
+            .news-telegram-form input,.news-telegram-form textarea{width:100%;background:var(--card-bg);border:1px solid rgba(0,255,102,.25);border-radius:4px;padding:10px;color:var(--text-color);font: .82rem 'Inter',sans-serif;outline:none;resize:vertical}
+            .news-telegram-form input:focus,.news-telegram-form textarea:focus{border-color:var(--accent-color);box-shadow:0 0 0 2px rgba(0,255,102,.1)}
+            .news-telegram-form input::placeholder,.news-telegram-form textarea::placeholder{color:#8297aa}
+            .news-telegram-submit{width:100%;border:0;border-radius:4px;padding:12px 10px;background:var(--accent-color);color:#041420;font:700 .78rem 'Fira Code',monospace;cursor:pointer;transition:opacity .2s,transform .2s}
+            .news-telegram-submit:hover{opacity:.9;transform:translateY(-1px)}
+            .news-form-note,.news-form-status{font: .7rem/1.45 'Inter',sans-serif;color:var(--text-muted);margin:2px 0 0}
+            .news-form-status{color:var(--accent-color)}
             .news-more{max-width:420px;margin:26px auto 0}
-            @media(max-width:768px){.news-grid{grid-template-columns:1fr}.news-card{min-height:0}}
+            @media(max-width:900px){.news-layout{grid-template-columns:1fr 1fr}.news-intro-panel{grid-column:1/-1}.news-preview h2{font-size:1.5rem}}
+            @media(max-width:620px){.news-layout{grid-template-columns:1fr}.news-intro-panel{grid-column:auto}.news-contact-card{padding:18px}.news-card{min-height:0}.news-more{max-width:100%}}
         </style>
 
         <!-- Фирменный подвал с увеличивающимся логотипом и ИНН -->
