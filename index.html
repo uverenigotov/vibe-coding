@@ -382,6 +382,8 @@
             </div>
         </header>
 
+        <div style="text-align:center;padding:18px 16px;background:rgba(22,166,160,.08);border-bottom:1px solid rgba(22,166,160,.25);"><a href="news/" style="display:inline-block;padding:12px 22px;border:1px solid var(--accent-color);border-radius:6px;color:var(--accent-color);font-weight:700;text-decoration:none;">Новости и полезные материалы</a></div>
+
         <!-- Чистый разделитель -->
         <div class="section-divider"></div>
 
@@ -552,6 +554,38 @@
                 </div>
             </div>
         </section>
+
+        
+        <section id="news-preview" class="news-preview">
+            <div class="container">
+                <p class="news-terminal-label">&gt; БАЗА ЗНАНИЙ / ОБНОВЛЕНИЯ</p>
+                <h2>Новости и полезные материалы<span class="news-cursor">_</span></h2>
+                <p class="news-intro">Новые возможности ИИ и вебкодинга — простым языком и на практике. Узнавайте о новых инструментах, воплощайте идеи и создавайте цифровые решения даже без технических знаний. Есть вопрос? Спрашивайте!</p>
+                <div class="news-grid" id="news-preview-list" aria-live="polite">
+                    <article class="news-card"><h3>Новые материалы готовятся</h3><p>Здесь будут появляться актуальные новости, идеи, обзоры ИИ-инструментов и практические решения. Опубликованные статьи останутся доступны в архиве.</p><a href="news/" class="case-link">ОТКРЫТЬ ВСЕ МАТЕРИАЛЫ →</a></article>
+                </div>
+                <script>
+                (async()=>{const root=document.getElementById('news-preview-list');try{const r=await fetch('news/feed.json',{cache:'no-store'});if(!r.ok)throw new Error('feed');const items=await r.json();if(!Array.isArray(items)||!items.length)return;const sorted=items.filter(x=>x&&x.title&&x.url).sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)).slice(0,3);if(!sorted.length)return;root.innerHTML='';for(const item of sorted){const card=document.createElement('article');card.className='news-card';const h=document.createElement('h3');h.textContent=item.title;card.appendChild(h);if(item.date){const time=document.createElement('time');time.dateTime=item.date;time.textContent=new Date(item.date).toLocaleDateString('ru-RU');card.appendChild(time)}if(item.excerpt){const p=document.createElement('p');p.textContent=item.excerpt;card.appendChild(p)}const a=document.createElement('a');a.className='case-link';a.href='news/'+item.url;a.textContent='ОТКРЫТЬ МАТЕРИАЛ →';card.appendChild(a);root.appendChild(card)}}catch(e){console.warn('Не удалось загрузить новости',e)}})();
+                </script>
+                <div class="news-more"><a href="news/" class="submit-btn">&gt; ВСЕ НОВОСТИ И МАТЕРИАЛЫ [ENTER]</a></div>
+            </div>
+        </section>
+        <style>
+            .news-preview{padding:42px 20px 58px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(4,20,32,.38)}
+            .news-preview .container{max-width:950px;margin:0 auto;padding:0}
+            .news-terminal-label,.news-index{font-family:'Fira Code',monospace;color:var(--accent-color);font-size:.8rem;letter-spacing:.04em}
+            .news-preview h2{font-family:'Fira Code',monospace;color:var(--accent-color);font-size:1.6rem;margin:10px 0 14px}
+            .news-cursor{animation:blink 1.5s infinite}
+            .news-intro{max-width:760px;color:var(--text-muted);margin-bottom:24px}
+            .news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+            .news-card{background:var(--card-bg);border:1px solid rgba(0,255,102,.22);border-radius:6px;padding:22px;display:flex;flex-direction:column;min-height:235px;transition:border-color .2s,transform .2s}
+            .news-card:hover{border-color:var(--accent-color);transform:translateY(-2px)}
+            .news-card h3{font-family:'Fira Code',monospace;font-size:1rem;margin:14px 0 10px}
+            .news-card p{font-size:.95rem;color:var(--text-muted);margin-bottom:18px}
+            .news-card .case-link{margin-top:auto}
+            .news-more{max-width:420px;margin:26px auto 0}
+            @media(max-width:768px){.news-grid{grid-template-columns:1fr}.news-card{min-height:0}}
+        </style>
 
         <!-- Фирменный подвал с увеличивающимся логотипом и ИНН -->
         <footer style="text-align: center; padding: 40px 20px; margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1);">
