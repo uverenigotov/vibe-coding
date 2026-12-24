@@ -555,6 +555,37 @@
             </div>
         </section>
 
+        
+        <section id="news-preview" class="news-preview">
+            <div class="container">
+                <p class="news-terminal-label">&gt; БАЗА ЗНАНИЙ / ОБНОВЛЕНИЯ</p>
+                <h2>Новости и полезные материалы<span class="news-cursor">_</span></h2>
+                <p class="news-intro">Практика вайбкодинга, разработка сайтов и сервисов, ИИ-инструменты и цифровые решения для бизнеса.</p>
+                <div class="news-grid" id="news-preview-list">
+                    <article class="news-card"><span class="news-index">[ МАТЕРИАЛ 01 ]</span><h3>Вайбкодинг: как превратить идею в работающий сайт</h3><p>Разбираем путь от задачи и структуры до первого опубликованного результата.</p><a href="news/" class="case-link">ОТКРЫТЬ МАТЕРИАЛ →</a></article>
+                    <article class="news-card"><span class="news-index">[ МАТЕРИАЛ 02 ]</span><h3>Как использовать ИИ в разработке без лишних затрат</h3><p>Практический подход к выбору инструментов, проверке результата и контролю расходов.</p><a href="news/" class="case-link">ОТКРЫТЬ МАТЕРИАЛ →</a></article>
+                    <article class="news-card"><span class="news-index">[ МАТЕРИАЛ 03 ]</span><h3>Сайт для бизнеса: что действительно важно на старте</h3><p>Структура, понятное предложение, скорость загрузки и путь посетителя к заявке.</p><a href="news/" class="case-link">ОТКРЫТЬ МАТЕРИАЛ →</a></article>
+                </div>
+                <div class="news-more"><a href="news/" class="submit-btn">&gt; ВСЕ НОВОСТИ И МАТЕРИАЛЫ [ENTER]</a></div>
+            </div>
+        </section>
+        <style>
+            .news-preview{padding:42px 20px 58px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(4,20,32,.38)}
+            .news-preview .container{max-width:950px;margin:0 auto;padding:0}
+            .news-terminal-label,.news-index{font-family:'Fira Code',monospace;color:var(--accent-color);font-size:.8rem;letter-spacing:.04em}
+            .news-preview h2{font-family:'Fira Code',monospace;color:var(--accent-color);font-size:1.6rem;margin:10px 0 14px}
+            .news-cursor{animation:blink 1.5s infinite}
+            .news-intro{max-width:760px;color:var(--text-muted);margin-bottom:24px}
+            .news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+            .news-card{background:var(--card-bg);border:1px solid rgba(0,255,102,.22);border-radius:6px;padding:22px;display:flex;flex-direction:column;min-height:235px;transition:border-color .2s,transform .2s}
+            .news-card:hover{border-color:var(--accent-color);transform:translateY(-2px)}
+            .news-card h3{font-family:'Fira Code',monospace;font-size:1rem;margin:14px 0 10px}
+            .news-card p{font-size:.95rem;color:var(--text-muted);margin-bottom:18px}
+            .news-card .case-link{margin-top:auto}
+            .news-more{max-width:420px;margin:26px auto 0}
+            @media(max-width:768px){.news-grid{grid-template-columns:1fr}.news-card{min-height:0}}
+        </style>
+
         <!-- Фирменный подвал с увеличивающимся логотипом и ИНН -->
         <footer style="text-align: center; padding: 40px 20px; margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1);">
             <img src="uveren_gotov_logo.jpg" alt="Логотип Уверен и Готов" class="footer-logo" onclick="openImageModal(this.src)">
