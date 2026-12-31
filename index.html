@@ -650,6 +650,33 @@
             @media(max-width:620px){.news-layout{grid-template-columns:1fr}.news-intro-panel{grid-column:auto}.news-contact-card{padding:18px}.news-card{min-height:0}.news-more{max-width:100%}}
         </style>
 
+        <!-- Баннер-переход к собственным разработкам -->
+        <section class="developments-banner" aria-labelledby="developments-banner-title">
+            <div class="developments-banner-inner">
+                <div class="developments-banner-copy">
+                    <span class="developments-banner-kicker">VIBE CODING / НАШИ ПРОЕКТЫ</span>
+                    <h2 id="developments-banner-title">Создаём собственные цифровые решения</h2>
+                    <p>AI MEDIA PRO и Змеелов — практические разработки на основе ИИ, которые уже развиваются и проходят путь от идеи к рабочим инструментам.</p>
+                    <div class="developments-banner-tags"><span>AI MEDIA PRO · Контент и продвижение</span><span>Змеелов · SEO и аналитика</span></div>
+                </div>
+                <a class="developments-banner-link" href="developments.html">ПОСМОТРЕТЬ НАШИ РАЗРАБОТКИ <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+        <style>
+            .developments-banner{max-width:1120px;margin:48px auto 26px;padding:0 20px}
+            .developments-banner-inner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:30px 34px;border:1px solid var(--accent-color);border-radius:8px;background:linear-gradient(112deg,rgba(0,255,102,.11),rgba(4,20,32,.94) 55%,rgba(0,150,100,.12));box-shadow:0 12px 34px rgba(0,0,0,.24)}
+            .developments-banner-inner:after{content:"";position:absolute;width:220px;height:220px;right:23%;top:-150px;border:1px solid rgba(0,255,102,.22);border-radius:50%;box-shadow:0 0 0 25px rgba(0,255,102,.035),0 0 0 50px rgba(0,255,102,.025);pointer-events:none}
+            .developments-banner-copy{max-width:690px;position:relative;z-index:1}
+            .developments-banner-kicker{font:700 .72rem 'Fira Code',monospace;letter-spacing:.08em;color:var(--accent-color)}
+            .developments-banner h2{font-family:'Fira Code',monospace;color:var(--text-color);font-size:clamp(1.25rem,2.4vw,1.9rem);line-height:1.3;margin:10px 0}
+            .developments-banner p{color:var(--text-muted);font-size:.94rem;line-height:1.65;margin:0}
+            .developments-banner-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+            .developments-banner-tags span{font: .7rem 'Fira Code',monospace;color:var(--text-color);border:1px solid rgba(0,255,102,.3);border-radius:4px;padding:7px 9px;background:rgba(0,255,102,.045)}
+            .developments-banner-link{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:12px;flex:none;padding:15px 19px;border:1px solid var(--accent-color);border-radius:5px;background:var(--accent-color);color:#041420;text-decoration:none;text-align:center;font:700 .78rem 'Fira Code',monospace;box-shadow:0 0 22px rgba(0,255,102,.13);transition:transform .2s,box-shadow .2s}
+            .developments-banner-link:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(0,255,102,.2)}
+            @media(max-width:700px){.developments-banner{margin:34px auto 18px;padding:0 14px}.developments-banner-inner{display:block;padding:23px 19px}.developments-banner-link{margin-top:20px;width:100%;padding:14px 12px}.developments-banner p{font-size:.87rem}}
+        </style>
+
         <!-- Фирменный подвал с увеличивающимся логотипом и ИНН -->
         <footer style="text-align: center; padding: 40px 20px; margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1);">
             <img src="uveren_gotov_logo.jpg" alt="Логотип Уверен и Готов" class="footer-logo" onclick="openImageModal(this.src)">
